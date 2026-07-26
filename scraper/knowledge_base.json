@@ -1,0 +1,152 @@
+[
+  {
+    "type": "service",
+    "title": "IT Infrastructure Management",
+    "description": "IT infrastructure is the foundation of any organization’s technology environment. It includes the hardware, software, networks, and services required to manage and operate IT systems. We focus on ensuring your infrastructure is optimized, secure, and flexible to meet the demands of leading business. We take a preventive approach to monitor, maintain, and improve once systems, preventing potential disruptions before they occur.",
+    "price_range": "₹2,500 – ₹50,000 (plus applicable GST)",
+    "has_pricing": true,
+    "url": "https://www.misspl.co.in/users/services.aspx"
+  },
+  {
+    "type": "service",
+    "title": "Cloud Solutions",
+    "description": "Cloud computing enables businesses to access and manage data, applications, and services over the internet, rather than relying on physical infrastructure. Our company specializes in providing cloud solutions that give your business the flexibility to scale and innovate without being limited by traditional IT constraints. Taking care of your cloud environment, including performance monitoring, security, and cost optimization. Implementing multi-cloud strategies, where you use multiple cloud platforms, or hybrid clouds that combine on-premise infrastructure with cloud solutions, for enhanced flexibility.",
+    "price_range": "₹2,500 – ₹50,000 (plus applicable GST)",
+    "has_pricing": true,
+    "url": "https://www.misspl.co.in/users/services.aspx"
+  },
+  {
+    "type": "service",
+    "title": "Software Development",
+    "description": "We understand that in today’s fast-paced business environment, custom software solutions are crucial for enhancing operational efficiency, driving innovation, and staying ahead of the competition. Our software development services are designed to help businesses create tailored applications that meet their unique needs while delivering seamless performance and exceptional user experiences.",
+    "price_range": "₹10,000 – ₹2,00,000 (plus applicable GST)",
+    "has_pricing": true,
+    "url": "https://www.misspl.co.in/users/services.aspx"
+  },
+  {
+    "type": "service",
+    "title": "Cybersecurity Services",
+    "description": "Our Security Operations Center (SOC) provides continuous monitoring of your network and systems, 24/7, to detect and respond to security threats in real time. With managed security services, we act as a trusted partner in monitoring and defending your IT environment against cyberattacks. Collecting, analyzing, and storing logs to ensure Observance, identify threats, and improve future security. The security of your sensitive data is paramount. We offer data protection strategies to safeguard your business from data loss, theft, and unauthorized access. Encrypting sensitive data both at rest and in transit to ensure it is secure. Through providing backup & recovery solutions to implementing robust data backup systems to ensure you can recover quickly in extreme situation.",
+    "price_range": "₹2,500 – ₹50,000 (plus applicable GST)",
+    "has_pricing": true,
+    "url": "https://www.misspl.co.in/users/services.aspx"
+  },
+  {
+    "type": "service",
+    "title": "Business Process Automation",
+    "description": "Before implementing automation, we first conduct a thorough analysis of your current processes to identify areas that can be streamlined and automated. Our experts map out workflows to ensure that automation aligns with your business goals and operational needs.",
+    "price_range": "₹5,000 – ₹50,000 (plus applicable GST)",
+    "has_pricing": true,
+    "url": "https://www.misspl.co.in/users/services.aspx"
+  },
+  {
+    "type": "service",
+    "title": "IT Consulting",
+    "description": "Our services are designed to help organizations optimize their technology infrastructure, drive innovation, and solve complex business challenges. Whether you are looking to implement new IT systems, optimize existing ones, or align your technology strategy with business goals, we provide expert guidance and strategic insights to support your growth and transformation. Our IT consulting services are centered around helping businesses enhance their operational efficiency, minimize risks, and maximize the return on investment (ROI) from their technology investments.",
+    "price_range": null,
+    "has_pricing": false,
+    "url": "https://www.misspl.co.in/users/services.aspx"
+  },
+  {
+    "type": "service",
+    "title": "IT Training",
+    "description": "We believe in empowering the next generation of IT professionals. Our IT Training programs provide a hands-on, practical learning experience, and we offer internship opportunities that allow individuals to gain real-world exposure to the latest technologies and industry practices. Whether you’re a student eager to kickstart your career in IT or a professional seeking to upgrade your skills, our internships are designed to help you develop the expertise and confidence you need to succeed in today’s rapidly changing technology environment.",
+    "price_range": "₹2,500 – ₹5,000 (plus applicable GST)",
+    "has_pricing": true,
+    "url": "https://www.misspl.co.in/users/services.aspx"
+  },
+  {
+    "type": "why_choose_us",
+    "title": "Expertise",
+    "description": "Encourage internal knowledge-sharing initiatives, such as lunch-and-learns or tech talks, where experts share clarity with the broader team. Our specialization programs allow employees to specialize in certain areas of IT (e.g., cloud computing, cybersecurity, AI, etc.), making them subject-matter experts."
+  },
+  {
+    "type": "why_choose_us",
+    "title": "Innovation",
+    "description": "We emphasize that failure is part of the innovation process. Encourage employees to learn from mistakes and refine ideas instead of fearing failure. Stay ahead of the curve by exploring and experimenting with new technologies like AI, machine learning, blockchain, cloud computing, or augmented reality."
+  },
+  {
+    "type": "why_choose_us",
+    "title": "Client Satisfaction",
+    "description": "We ensure regular and transparent communication with clients throughout the project. Keep them informed about progress, timelines, and any challenges. This builds trust and keeps them in the loop. We make sure that our solutions are scalable to meet future demands and flexible enough to adapt to changing business conditions our services should be able to scale with them."
+  },
+  {
+    "type": "why_choose_us",
+    "title": "Affordability",
+    "description": "By offering affordable solutions doesn't necessarily mean compromising on quality or service; rather, it's about providing high-value offerings that align with client budgets while maintaining a strong level of expertise, innovation, and support. With open-source projects encourage contributions from a community of developers. Our collaboration ensure that the software evolves and improves over time."
+  },
+  {
+    "type": "why_choose_us",
+    "title": "Scalability",
+    "description": "Our company focuses on enhancing scalability through ASP.NET and ASP.NET Web Forms (ASPX), as we utilizing powerful Microsoft technologies to build robust, scalable web applications and services. ASP.NET is a popular framework for building dynamic, data-driven websites, applications, and web services. It offers a number of tools, patterns, and strategies that help to scale-up applications effectively."
+  },
+  {
+    "type": "about",
+    "section": "Who We Are",
+    "description": "Maas Infosolutions Private Limited (MISSPL) is a leading Software Development & IT Services company, incorporated in 2015, based in Patna, Bihar, India. We specialize in delivering cutting-edge technology solutions, including Artificial Intelligence (AI), Internet of Things (IoT), and Robotics, to help businesses succeed in today's digital world. Our team comprises highly skilled professionals with multi-industry experience, dedicated to providing scalable, reliable, and secure IT solutions. At MISSPL, we are committed to technological innovation and helping businesses achieve their goals with the latest advancements in IT."
+  },
+  {
+    "type": "about",
+    "section": "Our Vision",
+    "description": "Our goal is simple yet powerful: to always give our best. We believe that every individual, regardless of their role or position, should have the opportunity to reach their full potential. By focusing on delivering excellence, we empower our team and clients alike to achieve their best and provide outstanding service."
+  },
+  {
+    "type": "about",
+    "section": "Our Commitment to Quality",
+    "description": "Our vision is to assist organizations in managing their technology and business processes while maintaining high-quality standards and leveraging the latest technology advancements. Our success is driven by our team's continuous efforts to deliver solutions that exceed client expectations. We achieve our purpose by these principles:"
+  },
+  {
+    "type": "project",
+    "client": "CM Secretariat, Bihar",
+    "project_name": "Chief Minister Bihar Official Website",
+    "description": "Developed an official website for the Chief Minister of Bihar, ensuring a user-friendly interface, real-time updates, and seamless access to government initiatives and services.",
+    "link": "https://cm.bihar.gov.in"
+  },
+  {
+    "type": "project",
+    "client": "CM Secretariat, Bihar",
+    "project_name": "Chief Minister Relief Fund Portal",
+    "description": "Developed a secure and user-friendly portal for online donations to the Chief Minister’s Relief Fund, featuring donor listings, real-time tracking, and efficient fund management.",
+    "link": "http://cmrf.bihar.gov.in/"
+  },
+  {
+    "type": "project",
+    "client": "CM Secretariat, Bihar",
+    "project_name": "E-Compliance Dashboard For CM Bihar",
+    "description": "Designed a comprehensive digital dashboard for the Chief Minister of Bihar to efficiently track Department Review Meetings, CM Announcements, Cabinet Decisions, CMS Letters, and Infrastructure Projects, ensuring streamlined governance and real-time monitoring.",
+    "link": "https://www.dashboard.bihar.gov.in"
+  },
+  {
+    "type": "project",
+    "client": "CM Secretariat, Bihar",
+    "project_name": "Digital Files And Letters Enabling System (Digi-Files)",
+    "description": "To initialize paperless work in CM Secretariat, Bihar, the Digital Files and Letters Enabling System (Digi-Files), a web based application with integration of e-Sign has been designed. The system has facility to create new file digitally in portable document format (pdf) and also add new pages with existing file digitally. We have also integrated Digi-Files with Kiosk Machine to receive letters and for tracking of received letters. We have also integrated QR Code with the application to boost process of tracking of files and letters.",
+    "link": "https://cmsonline.bihar.gov.in"
+  },
+  {
+    "type": "project",
+    "client": "Patna Municipal Corporation",
+    "project_name": "Development of Official Portal",
+    "description": "We have developed official portal for Patna Municipal Corporation. We have integrated Self Assessment of Property for paying Holding Tax, Online payment of Holding Tax, Holding Mutation and Warehouse Monitoring System. We have also integrated payment facility with WhatsApp Chatboat.",
+    "link": "https://pmc.bihar.gov.in"
+  },
+  {
+    "type": "project",
+    "client": "Patna Smart City Limited",
+    "project_name": "Development of Official Portal",
+    "description": "Developed an official website for Patna Smart City, ensuring a user-friendly interface, real-time updates, and seamless access to Patna Smart City initiatives and services.",
+    "link": "https://smartpatna.co.in"
+  },
+  {
+    "type": "testimonial",
+    "quote": "Mass InfoSolutions has been serving our Website requirements for a long time. Their level of involvement, understanding, the Project Management and its subsequent execution in Web Development area is extremely professional. Thank You very much.",
+    "author": "Shadab F A Quddusi",
+    "role": "Director, DoorTak"
+  },
+  {
+    "type": "testimonial",
+    "quote": "The workplace is too good, the employee's and the mentor's are also good, kind and helpful towards their other colleague and their new fellow interns. Overall, this place is very good to start your career from as you get the workplace full of enthusiast.",
+    "author": "Kishan Sinha",
+    "role": "BCA Student, SXCMT, Patna"
+  }
+]

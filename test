@@ -1,0 +1,5 @@
+$body1 = @{ sessionId = "test1"; message = "tell me about your cloud solutions" } | ConvertTo-Json
+Invoke-RestMethod -Uri "http://localhost:3001/chat" -Method Post -Body $body1 -ContentType "application/json"
+
+$body2 = @{ sessionId = "test1"; message = "what's the price?" } | ConvertTo-Json
+Invoke-RestMethod -Uri "http://localhost:3001/chat" -Method Post -Body $body2 -ContentType "application/json"
