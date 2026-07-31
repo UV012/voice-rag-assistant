@@ -171,14 +171,14 @@
     recognition.interimResults = false;
     recognition.lang = "en-US";
 
-    recognition.onresult = (event) => {
-      const transcript = event.results[0][0].transcript;
+    recognition.onresult = (Event) => {
+      const transcript = Event.results[0][0].transcript;
       inputEl.value = transcript;
       sendMessage(transcript);
     };
 
-    recognition.onerror = (event) => {
-      console.error("Speech recognition error:", event.error);
+    recognition.onerror = (Event) => {
+      console.error("Speech recognition error:", Event.error);
       isListening = false;
       micBtn.classList.remove("listening");
     };
