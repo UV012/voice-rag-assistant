@@ -1,7 +1,11 @@
 (function () {
   "use strict";
 
-  const BACKEND_URL = "http://localhost:3001"; // TODO: swap to production backend URL when deployed
+  // Local development
+  const BACKEND_URL = "http://localhost:3001";
+
+  // Production
+  // const BACKEND_URL = "https://your-domain.com";
 
   // ---------- Feature detection ----------
   const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -36,9 +40,18 @@
   document.head.appendChild(style);
 
   // ---------- Inject HTML ----------
-  const toggleBtn = document.createElement("button");
+  // const toggleBtn = document.createElement("button");
+  // toggleBtn.id = "misspl-assistant-toggle";
+  // toggleBtn.innerHTML = "🤖";
+  // document.body.appendChild(toggleBtn);
+
+  // Replace the plain div/button toggle with the dotlottie-wc element:
+  const toggleBtn = document.createElement("dotlottie-wc");
   toggleBtn.id = "misspl-assistant-toggle";
-  toggleBtn.innerHTML = "🤖";
+  toggleBtn.setAttribute("src", "https://lottie.host/1830ddad-8c6b-48c9-876b-a5d5212c6a71/SmvhU01RnZ.lottie");
+  toggleBtn.setAttribute("autoplay", "true");
+  toggleBtn.setAttribute("loop", "true");
+  toggleBtn.setAttribute("speed", "1");
   document.body.appendChild(toggleBtn);
 
   const panel = document.createElement("div");
@@ -81,15 +94,29 @@
 
   // ---------- Open/close ----------
   let hasWelcomed = false;
+  // toggleBtn.addEventListener("click", () => {
+  //   panel.classList.toggle("open");
+  //   if (panel.classList.contains("open") && !hasWelcomed) {
+  //     hasWelcomed = true;
+  //     addMessage("assistant",
+  //       "👋 Welcome to Maas Infosolutions (MISSPL)!\nWe help businesses with Software Development, Cloud Solutions, Cybersecurity, IT Infrastructure, and more. Ask me anything about our services, and I'll be happy to help."
+  //     );
+  //   }
+  // });
+  // In your toggleBtn click handler (enlarge on open):
   toggleBtn.addEventListener("click", () => {
     panel.classList.toggle("open");
-    if (panel.classList.contains("open") && !hasWelcomed) {
+    const opening = panel.classList.contains("open");
+    toggleBtn.classList.toggle("expanded", opening);
+
+    if (opening && !hasWelcomed) {
       hasWelcomed = true;
-      addMessage("assistant",
-        "👋 Welcome to Maas Infosolutions (MISSPL)!\nWe help businesses with Software Development, Cloud Solutions, Cybersecurity, IT Infrastructure, and more. Ask me anything about our services, and I'll be happy to help."
-      );
+      const welcomeMsg = "Welcome to Maas Infosolutions!\nWe help businesses with Software Development, Cloud Solutions, Cybersecurity, IT Infrastructure, and more. Ask me anything about our services, and I'll be happy to help.";
+      addMessage("assistant", welcomeMsg);
+      speakText(welcomeMsg);
     }
   });
+
   panel.querySelector("#misspl-close-btn").addEventListener("click", () => {
     panel.classList.remove("open");
     stopListening();
@@ -148,17 +175,40 @@
   });
 
   // ---------- Text-to-speech ----------
+  // function speakText(text) {
+  //   if (!speechSynthesisSupported) return;
+  //   window.speechSynthesis.cancel();
+  //   const utterance = new SpeechSynthesisUtterance(text);
+  //   isSpeaking = true;
+  //   utterance.onend = () => {
+  //     isSpeaking = false;
+  //     onSpeechEnd();
+  //   };
+  //   utterance.onerror = () => {
+  //     isSpeaking = false;
+  //   };
+  //   window.speechSynthesis.speak(utterance);
+  // }
+
+  // In speakText — swap speed + glow instead of a separate animation:
   function speakText(text) {
     if (!speechSynthesisSupported) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     isSpeaking = true;
+    toggleBtn.setAttribute("speed", "1.6");
+    toggleBtn.classList.add("talking");
+
     utterance.onend = () => {
       isSpeaking = false;
+      toggleBtn.setAttribute("speed", "1");
+      toggleBtn.classList.remove("talking");
       onSpeechEnd();
     };
     utterance.onerror = () => {
       isSpeaking = false;
+      toggleBtn.setAttribute("speed", "1");
+      toggleBtn.classList.remove("talking");
     };
     window.speechSynthesis.speak(utterance);
   }
