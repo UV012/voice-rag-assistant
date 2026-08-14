@@ -18,8 +18,29 @@
   // ---------- Inject styles ----------
   const style = document.createElement("style");
   style.textContent = `
+    #misspl-assistant-toggle { padding: 0; overflow: hidden; }
+    #misspl-avatar-photo-small, #misspl-avatar-photo-large {
+      width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%;
+    }
+    #misspl-avatar-photo-large { border-radius: 8px; }
+    .misspl-avatar-wrap { position: relative; display: inline-block; }
+    .misspl-mouth {
+      position: absolute;
+      width: 14%; height: 1.8%;
+      background: #3a1414;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scaleY(1);
+      transition: transform 0.08s ease-out;
+      pointer-events: none;
+    }
+    #misspl-assistant-toggle {
+      transition: transform 0.25s ease;
+    }
+    #misspl-assistant-toggle.expanded {
+      transform: scale(1.15);
+    }
     #misspl-assistant-toggle { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; border-radius: 50%; background: #1967d2; color: white; display: flex; align-items: center; justify-content: center; font-size: 28px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.25); z-index: 9999; border: none; }
-    #misspl-assistant-panel { position: fixed; bottom: 90px; right: 20px; width: 340px; max-width: 90vw; height: 480px; max-height: 70vh; background: white; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.3); display: none; flex-direction: column; overflow: hidden; z-index: 9999; font-family: system-ui, sans-serif; }
+    #misspl-assistant-panel { position: fixed; bottom: 120px; right: 20px; width: 340px; max-width: 90vw; height: 480px; max-height: 70vh; background: white; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.3); display: none; flex-direction: column; overflow: hidden; z-index: 9999; font-family: system-ui, sans-serif; }
     #misspl-assistant-panel.open { display: flex; }
     #misspl-assistant-header { background: #1967d2; color: white; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; }
     #misspl-assistant-header .title { font-weight: 600; font-size: 15px; }
@@ -46,18 +67,44 @@
   // document.body.appendChild(toggleBtn);
 
   // Replace the plain div/button toggle with the dotlottie-wc element:
-  const toggleBtn = document.createElement("dotlottie-wc");
+  // const toggleBtn = document.createElement("dotlottie-wc");
+  // toggleBtn.id = "misspl-assistant-toggle";
+  // toggleBtn.setAttribute("src", "https://lottie.host/1830ddad-8c6b-48c9-876b-a5d5212c6a71/SmvhU01RnZ.lottie");
+  // toggleBtn.setAttribute("autoplay", "true");
+  // toggleBtn.setAttribute("loop", "true");
+  // toggleBtn.setAttribute("speed", "1");
+  // document.body.appendChild(toggleBtn);
+
+  // MOUTH POSITION — estimated from your actual photo (352×472px)
+  const MOUTH_POS = { left: 48, top: 40 };
+  const AVATAR_PHOTO_URL = "my-face.JPG"; // note: uppercase .JPG to match your actual filename — Windows is case-insensitive but many static file servers are NOT
+
+  // ---------- Replace the old toggleBtn creation with this ----------
+  const toggleBtn = document.createElement("button");
   toggleBtn.id = "misspl-assistant-toggle";
-  toggleBtn.setAttribute("src", "https://lottie.host/1830ddad-8c6b-48c9-876b-a5d5212c6a71/SmvhU01RnZ.lottie");
-  toggleBtn.setAttribute("autoplay", "true");
-  toggleBtn.setAttribute("loop", "true");
-  toggleBtn.setAttribute("speed", "1");
+  toggleBtn.innerHTML = `
+    <div class="misspl-avatar-wrap" style="width:60px;height:60px;">
+      <img id="misspl-avatar-photo-small" src="${AVATAR_PHOTO_URL}" />
+      <div class="misspl-mouth" id="misspl-mouth-small" style="left:${MOUTH_POS.left}%; top:${MOUTH_POS.top}%;"></div>
+    </div>
+  `;
   document.body.appendChild(toggleBtn);
+
+  // ---------- Add a large avatar into the panel header (put this inside panel.innerHTML, above the title) ----------
+  // Insert this markup right after <div id="misspl-assistant-header"> opens:
+  //   <div class="misspl-avatar-wrap" style="width:44px;height:44px;">
+  //     <img id="misspl-avatar-photo-large" src="${AVATAR_PHOTO_URL}" />
+  //     <div class="misspl-mouth" id="misspl-mouth-large" style="left:${MOUTH_POS.left}%; top:${MOUTH_POS.top}%;"></div>
+  //   </div>
 
   const panel = document.createElement("div");
   panel.id = "misspl-assistant-panel";
   panel.innerHTML = `
     <div id="misspl-assistant-header">
+      <div class="misspl-avatar-wrap" style="width:44px;height:44px;">
+        <img id="misspl-avatar-photo-large" src="${AVATAR_PHOTO_URL}" />
+        <div class="misspl-mouth" id="misspl-mouth-large" style="left:${MOUTH_POS.left}%; top:${MOUTH_POS.top}%;"></div>
+      </div>
       <span class="title">MISSPL Assistant</span>
       <label id="misspl-voice-toggle-label">
         <input type="checkbox" id="misspl-voice-toggle" />
@@ -191,25 +238,59 @@
   // }
 
   // In speakText — swap speed + glow instead of a separate animation:
+  // function speakText(text) {
+  //   if (!speechSynthesisSupported) return;
+  //   window.speechSynthesis.cancel();
+  //   const utterance = new SpeechSynthesisUtterance(text);
+  //   isSpeaking = true;
+  //   toggleBtn.setAttribute("speed", "1.6");
+  //   toggleBtn.classList.add("talking");
+
+  //   utterance.onend = () => {
+  //     isSpeaking = false;
+  //     toggleBtn.setAttribute("speed", "1");
+  //     toggleBtn.classList.remove("talking");
+  //     onSpeechEnd();
+  //   };
+  //   utterance.onerror = () => {
+  //     isSpeaking = false;
+  //     toggleBtn.setAttribute("speed", "1");
+  //     toggleBtn.classList.remove("talking");
+  //   };
+  //   window.speechSynthesis.speak(utterance);
+  // }
+
+  function pulseMouths(open) {
+  const scale = open ? 2.2 : 1;
+  const small = document.getElementById("misspl-mouth-small");
+  const large = document.getElementById("misspl-mouth-large");
+  if (small) small.style.transform = `translate(-50%, -50%) scaleY(${scale})`;
+  if (large) large.style.transform = `translate(-50%, -50%) scaleY(${scale})`;
+  }
+
   function speakText(text) {
     if (!speechSynthesisSupported) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     isSpeaking = true;
-    toggleBtn.setAttribute("speed", "1.6");
-    toggleBtn.classList.add("talking");
+
+    utterance.onboundary = (event) => {
+      if (event.name === "word") {
+        pulseMouths(true);
+        setTimeout(() => pulseMouths(false), 120);
+      }
+    };
 
     utterance.onend = () => {
       isSpeaking = false;
-      toggleBtn.setAttribute("speed", "1");
-      toggleBtn.classList.remove("talking");
+      pulseMouths(false);
       onSpeechEnd();
     };
     utterance.onerror = () => {
       isSpeaking = false;
-      toggleBtn.setAttribute("speed", "1");
-      toggleBtn.classList.remove("talking");
+      pulseMouths(false);
     };
+
     window.speechSynthesis.speak(utterance);
   }
 
